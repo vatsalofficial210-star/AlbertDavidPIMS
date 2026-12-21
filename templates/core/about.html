@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}About | Albert David PIMS{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>About Albert David PIMS</h1>
+    <p>Platform architecture and Week 1 initialization overview.</p>
+</div>
+
+<div class="card">
+    <h2>Project Overview</h2>
+    <p>
+        Albert David PIMS (Pharmaceutical Information Management System) is built on Django with
+        SQLite persistence, server-rendered templates, and modular applications covering core pages,
+        pharmaceutical products, services, enquiries, distributors, customers, and administration.
+    </p>
+    <p>
+        All modules share a responsive base template and follow Django's MVT architecture using
+        views, URL patterns, forms, and the Django ORM.
+    </p>
+</div>
+{% endblock %}

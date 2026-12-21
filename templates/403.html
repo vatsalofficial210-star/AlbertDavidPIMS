@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Access Denied | Albert David PIMS{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>403 &mdash; Access Denied</h1>
+    <p>You do not have permission to view this page.</p>
+</div>
+
+<div class="card">
+    <p>Staff privileges are required for the Administration module.</p>
+    <a class="btn btn-primary" href="{% url 'core:home' %}">Return Home</a>
+</div>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Administration | Albert David PIMS{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Administration Dashboard</h1>
+    <p>Signed in as <strong>{{ request.user.username }}</strong> (Staff).</p>
+</div>
+
+<div class="grid" style="margin-bottom: 1.5rem;">
+    <div class="card">
+        <h2>Total Enquiries</h2>
+        <p style="font-size: 2rem; font-weight: 700; margin: 0;">{{ enquiry_count }}</p>
+    </div>
+    <div class="card">
+        <h2>Session</h2>
+        <form method="post" action="{% url 'administration:logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-primary">Sign Out</button>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Recent Enquiries</h2>
+    {% if recent_enquiries %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Subject</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Status</th>
+                        <th>Submitted</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for enquiry in recent_enquiries %}
+                        <tr>
+                            <td>{{ enquiry.subject }}</td>
+                            <td>{{ enquiry.full_name }}</td>
+                            <td>{{ enquiry.email }}</td>
+                            <td>{{ enquiry.get_status_display }}</td>
+                            <td>{{ enquiry.created_at|date:"Y-m-d H:i" }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p>No enquiries have been submitted yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

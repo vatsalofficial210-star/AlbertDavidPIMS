@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Home | Albert David PIMS{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Albert David Pharmaceutical Information Management System</h1>
+    <p>
+        Centralized platform for managing pharmaceutical products, services, distributor networks,
+        customer support, and enquiries with role-based administration.
+    </p>
+    <div class="hero-actions">
+        <a class="btn btn-light" href="{% url 'products:list' %}">Explore Products</a>
+        <a class="btn btn-outline-light" href="{% url 'enquiries:create' %}">Submit an Enquiry</a>
+    </div>
+</section>
+
+<section aria-labelledby="modules-heading">
+    <div class="page-header">
+        <h2 id="modules-heading">Platform Modules</h2>
+        <p>Each module is organized as a focused Django application sharing a unified layout.</p>
+    </div>
+
+    <div class="grid">
+        {% for module in modules %}
+            <article class="card">
+                <h3>{{ module.title }}</h3>
+                <p>{{ module.description }}</p>
+                <a class="btn btn-primary" href="{% url module.url_name %}">Open Module</a>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

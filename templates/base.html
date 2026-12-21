@@ -1,0 +1,75 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Albert David PIMS{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="{% url 'core:home' %}">
+                <span class="brand-mark" aria-hidden="true">AD</span>
+                <span class="brand-text">
+                    <strong>Albert David PIMS</strong>
+                    <small>Pharmaceutical Information Management</small>
+                </span>
+            </a>
+
+            <button
+                type="button"
+                class="nav-toggle"
+                aria-expanded="false"
+                aria-controls="primary-nav"
+                aria-label="Toggle navigation menu"
+            >
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+            </button>
+
+            <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+                <ul>
+                    <li><a href="{% url 'core:home' %}" {% if request.resolver_match.view_name == 'core:home' %}aria-current="page"{% endif %}>Home</a></li>
+                    <li><a href="{% url 'core:about' %}" {% if request.resolver_match.view_name == 'core:about' %}aria-current="page"{% endif %}>About</a></li>
+                    <li><a href="{% url 'products:list' %}" {% if request.resolver_match.app_name == 'products' %}aria-current="page"{% endif %}>Products</a></li>
+                    <li><a href="{% url 'services:list' %}" {% if request.resolver_match.app_name == 'services' %}aria-current="page"{% endif %}>Services</a></li>
+                    <li><a href="{% url 'distributors:index' %}" {% if request.resolver_match.app_name == 'distributors' %}aria-current="page"{% endif %}>Distributors</a></li>
+                    <li><a href="{% url 'customers:index' %}" {% if request.resolver_match.app_name == 'customers' %}aria-current="page"{% endif %}>Customers</a></li>
+                    <li><a href="{% url 'enquiries:create' %}" {% if request.resolver_match.app_name == 'enquiries' %}aria-current="page"{% endif %}>Enquiries</a></li>
+                    <li><a href="{% url 'administration:dashboard' %}" class="nav-admin" {% if request.resolver_match.app_name == 'administration' %}aria-current="page"{% endif %}>Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" class="container main-content">
+        {% if messages %}
+            <section class="messages" aria-live="polite">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags|default:'info' }}" role="status">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </section>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>&copy; {% now "Y" %} Albert David PIMS. Pharmaceutical Information Management System.</p>
+            <p class="footer-meta">Week 1 Foundation &middot; Django ORM &amp; Server-Rendered Views</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/main.js' %}" defer></script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>
