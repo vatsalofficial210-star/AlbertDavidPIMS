@@ -38,3 +38,26 @@ class ProjectSetupTests(TestCase):
                 self.assertContains(response, 'css/main.css')
                 self.assertContains(response, 'js/main.js')
                 self.assertContains(response, 'class="nav-toggle"')
+
+    def test_static_files_served_and_media_configured(self):
+        from pathlib import Path
+        from django.conf import settings
+        from django.contrib.staticfiles import finders
+
+        self.assertEqual(settings.DATABASES['default']['ENGINE'], 'django.db.backends.sqlite3')
+        self.assertTrue(settings.MEDIA_ROOT.exists())
+        self.assertEqual(settings.MEDIA_URL, '/media/')
+
+        css_path = finders.find('css/main.css')
+        js_path = finders.find('js/main.js')
+        self.assertIsNotNone(css_path)
+        self.assertIsNotNone(js_path)
+        self.assertIn('@media (max-width: 860px)', Path(css_path).read_text(encoding='utf-8'))
+
+    def test_sqlite_database_connectivity(self):
+        from django.db import connection
+
+        with connection.cursor() as cursor:
+            cursor.execute('SELECT 1;')
+            row = cursor.fetchone()
+        self.assertEqual(row, (1,))
